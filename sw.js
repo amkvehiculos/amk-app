@@ -17,7 +17,8 @@ self.addEventListener('fetch',e=>{
     const ESPERA=3500;
     e.respondWith((async()=>{
       const c=await caches.open(CACHE);
-      const red=fetch(r).then(res=>{ if(res&&res.ok){ const k=new Request(u.origin+u.pathname); return c.put(k,res.clone()).then(()=>res); } return res; });
+      /* 30/11/2026: no-cache = preguntar siempre si hay versión nueva (GitHub deja usar 10 min la copia vieja; si no cambió responde 304, sin bajarla) */
+      const red=fetch(r,{cache:'no-cache'}).then(res=>{ if(res&&res.ok){ const k=new Request(u.origin+u.pathname); return c.put(k,res.clone()).then(()=>res); } return res; });
       e.waitUntil(red.catch(()=>{}));
       const hit=await c.match(u.origin+u.pathname)||await c.match(r,{ignoreSearch:true});
       if(!hit) return red;
