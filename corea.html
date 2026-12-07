@@ -135,6 +135,9 @@ h2{font-family:var(--disp);font-weight:700;font-size:20px;margin:0 0 3px;letter-
 #ppResumen .xrow{font-size:14px}
 .updrop{border:1.5px dashed var(--line);border-radius:11px;padding:18px;text-align:center;color:var(--mute);font-size:13.5px;cursor:pointer;background:var(--seaL);margin-bottom:11px}
 .mtr{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:4px}
+/* Párrafos justificados (Andre, 07/12/2026: "da mucho mayor formalidad"). Una sola línea no cambia y lo centrado sigue centrado (especificidad 0). Las notas de explicación van en la letra de textos: justificada, la Mono deja huecos en el celular; las etiquetas (.mtr primera del campo), subtítulos y fechas siguen en Mono */
+:where(p,.sub,.sb,.mtr,.webtip,.nota,li):not(:where(td *,th *,button *,label *,.cnt)){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+:is(p.mtr,.fld>div.mtr:not(:first-child)){font-family:var(--body)}
 .v360{position:relative;background:var(--seaL);border-radius:12px;overflow:hidden;aspect-ratio:4/3;margin-bottom:12px;touch-action:pan-y}
 .v360 img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .v360 .hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(4,18,25,.8);color:#fff;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:20px}
@@ -319,7 +322,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:20px;margin:0 0 3px;letter-
       <button class="dmhead" id="dmToggle" aria-expanded="true" aria-controls="demandaBody">
         <span><b>Demanda de clientes en Iquique</b><span class="dmcount" id="dmCount">—</span></span><i aria-hidden="true">▾</i></button>
       <div id="demandaBody" style="margin-top:11px">
-        <p>Lo que Víctor y Bryan van anotando cuando un cliente busca algo que no tenemos. Para ir comprando de a pocos según lo que se pide.</p>
+        <p>Lo que Víctor y Brayan van anotando cuando un cliente busca algo que no tenemos. Para ir comprando de a pocos según lo que se pide.</p>
         <div id="demandaList" class="demLista"></div></div></div>
 
     <div class="box" id="boxTope" style="margin-top:14px">
@@ -384,7 +387,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:20px;margin:0 0 3px;letter-
       <div id="csSel" hidden style="margin-top:10px"><div class="fld" style="margin-bottom:8px"><label for="csDia">Copia desde la cual recuperar</label><select id="csDia"></select></div>
         <button class="btn b-pri" id="csComparar" type="button" style="width:100%">Ver qué falta hoy</button></div>
       <div id="csRes" class="mtr" style="margin-top:8px"></div></details>
-    <p class="mtr" style="margin-top:18px;text-align:center">Versión de esta app: <b><!--VER-->03-12-2026 09:22<!--/VER--></b></p>
+    <p class="mtr" style="margin-top:18px;text-align:center">Versión de esta app: <b><!--VER-->07-12-2026 19:31<!--/VER--></b></p>
   </section>
 </main>
 
