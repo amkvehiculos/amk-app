@@ -92,8 +92,9 @@ h2{font-family:var(--disp);font-weight:700;font-size:20px;margin:0 0 3px;letter-
 .sheet h3{font-family:var(--disp);font-weight:700;font-size:18px;margin:0 0 2px}
 .sheet .sb{color:var(--mute);font-size:12.5px;margin-bottom:14px}
 .fld{margin-bottom:13px}
-.fld label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
-.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:16px;background:var(--card);color:var(--ink)}
+/* 15/12/2026: las casillas (checkbox/radio) y su texto no toman el estilo de campo: antes la casilla se estiraba al 100 % y el texto quedaba corrido a la derecha, en letra de rótulo */
+.fld label:where(:not(:has(input[type=checkbox],input[type=radio]))){display:block;font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.fld input:where(:not([type=checkbox]):not([type=radio])),.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:16px;background:var(--card);color:var(--ink)}
 .fld .err{color:var(--red);font-size:12.5px;margin-top:5px;display:none}
 .fld.bad input{border-color:var(--red);background:var(--redBg)}
 .fld.bad .err{display:block}
@@ -393,7 +394,7 @@ h2{font-family:var(--disp);font-weight:700;font-size:20px;margin:0 0 3px;letter-
       <div id="csSel" hidden style="margin-top:10px"><div class="fld" style="margin-bottom:8px"><label for="csDia">Copia desde la cual recuperar</label><select id="csDia"></select></div>
         <button class="btn b-pri" id="csComparar" type="button" style="width:100%">Ver qué falta hoy</button></div>
       <div id="csRes" class="mtr" style="margin-top:8px"></div></details>
-    <p class="mtr" style="margin-top:18px;text-align:center">Versión de esta app: <b><!--VER-->09-12-2026 18:19<!--/VER--></b></p>
+    <p class="mtr" style="margin-top:18px;text-align:center">Versión de esta app: <b><!--VER-->15-12-2026 09:59<!--/VER--></b></p>
   </section>
 </main>
 

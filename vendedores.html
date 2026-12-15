@@ -124,8 +124,9 @@ h2{font-family:var(--disp);font-weight:700;font-size:20px;margin:0 0 3px;letter-
 .sheet h3{font-family:var(--disp);font-weight:700;font-size:18px;margin:0 0 2px}
 .sheet .sb{color:var(--mute);font-size:13px;margin-bottom:13px}
 .fld{margin-bottom:12px}
-.fld label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
-.fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:16px;background:var(--paper);color:var(--ink)}
+/* 15/12/2026: las casillas (checkbox/radio) y su texto no toman el estilo de campo: antes la casilla se estiraba al 100 % y el texto quedaba corrido a la derecha, en letra de rótulo */
+.fld label:where(:not(:has(input[type=checkbox],input[type=radio]))){display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.fld input:where(:not([type=checkbox]):not([type=radio])),.fld textarea,.fld select{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font-size:16px;background:var(--paper);color:var(--ink)}
 .sact{display:flex;gap:9px;position:sticky;bottom:calc(-17px - env(safe-area-inset-bottom));z-index:2;background:var(--card);margin:12px -17px calc(-17px - env(safe-area-inset-bottom));padding:11px 17px calc(17px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .sact button{flex:1;border:none;border-radius:11px;padding:14px;font-weight:800;font-size:16px;cursor:pointer}
 .cx{background:var(--seaL);color:var(--ink)}.ok{background:var(--sea);color:#fff}
@@ -449,7 +450,7 @@ select.listaChips[hidden]{display:none}
 
   <section class="panel" id="pAjustes">
     <h2>Herramientas</h2><p class="sub">Cuenta para reservas, cotización, insumos, tu sueldo y ayuda.</p>
-    <p class="mtr" style="margin:-4px 0 10px">Versión de esta app: <b><!--VER-->10-12-2026 12:40<!--/VER--></b></p>
+    <p class="mtr" style="margin:-4px 0 10px">Versión de esta app: <b><!--VER-->15-12-2026 09:59<!--/VER--></b></p>
     <div class="segs" id="ajSegs">
       <button type="button" data-aj="vender" aria-pressed="true">Para vender</button>
       <button type="button" data-aj="reportar" aria-pressed="false">Reportar</button>
